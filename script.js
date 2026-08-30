@@ -68,6 +68,7 @@ async function getActivity() {
     const response = await fetch(`https://random-activity-sigmo.vercel.app/api/random`);
   if (response.ok) {
     const data = await response.json();
+    currentActivity = data;
     document.getElementById('activity').textContent = data.activity;
     return data;
   } else {
@@ -75,4 +76,34 @@ async function getActivity() {
   }
 }
 
+const savedActivities = []; //array to store saved activities
+let currentActivity = null; //variable to store the current activity
 
+//save activity function to save the current activity to the savedActivities array
+function saveActivity() {
+    if (currentActivity === null) { return ; } //if there is no current activity, return and do nothing
+    const alreadySaved = savedActivities.find((item) => item.key === currentActivity.key); //check if the current activity is already saved in the savedActivities array
+    if (alreadySaved) {
+        alert('Activity already saved!');
+        return;
+    }
+    savedActivities.push(currentActivity); //if not already saved, push the current activity to the savedActivities array
+    updateSavedActivities(); //update the saved activities list in the dashboard
+}
+
+//update the saved activities list in the dashboard
+function updateSavedActivities() {
+  const savedActivitiesList = document.getElementById('saved-activities');
+  savedActivitiesList.innerHTML = '';
+  savedActivities.forEach((activity) => {
+    const li = document.createElement('li');
+    li.innerHTML = `
+  ${activity.activity}<br>
+  Type: ${activity.type}<br>
+  Participants: ${activity.participants}<br>
+  Price: ${activity.price}<br>
+  Accessibility: ${activity.accessibility}
+`;
+    savedActivitiesList.appendChild(li);
+  });
+}

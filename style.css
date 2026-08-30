@@ -1,0 +1,31 @@
+:root {
+--bg: #f4e9ff;
+--panel: #fdf0f9;
+--primary-accent:#c9a8e0;
+--secondary-accent:#a8e0c9;
+--highlight:#ffe08a;
+--text:#4a3f5c;
+}
+
+body {
+    background-color: var(--bg);
+    text-align: center;
+    font-family: system-ui;
+    color: var(--text);
+}
+
+#saved-activities-container {
+position: fixed;
+top: 20px;
+right: 20px;
+background-color: var(--panel);
+border: 1px solid var(--primary-accent);
+padding: 10px;
+border-radius: 5px;
+}
+
+.press-start-2p-regular {
+  font-family: "Press Start 2P", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}

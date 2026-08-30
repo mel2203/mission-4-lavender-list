@@ -6,9 +6,73 @@ const toggleLink = document.getElementById('toggle-link'); //dom for toggle link
 
 //toggle between login and signup
 function toggleAuth() {
-  const isLoginForm = formTitle.textContent === 'Login'; 
-  formTitle.textContent = isLoginForm ? 'Sign Up' : 'Login';
-  submitButton.textContent = isLoginForm ? 'Sign Up' : 'Login';
-  toggleLink.textContent = isLoginForm ? 'Login' : 'Sign Up';
-  confirmPasswordContainer.style.display = isLoginForm ? 'block' : 'none';
+  const isLoginForm = formTitle.textContent === 'Login';  
+  formTitle.textContent = isLoginForm ? 'Sign Up' : 'Login';//reads the current text in <h2> which is our form title, if it says login, then this is true. else it is false (meaning it is a signup form)
+  submitButton.textContent = isLoginForm ? 'Sign Up' : 'Login';//if it is a login form, then the button should say sign up, else it should say login
+  toggleLink.textContent = isLoginForm ? 'Login' : 'Sign Up';//same but flipped (reversed) for the toggle link
+  confirmPasswordContainer.style.display = isLoginForm ? 'block' : 'none';// only true if signup (only signup requires confirm password), else it is false and we hide the confirm password field
 }
+//one function to handle both login and signup switching between the two forms
+
+//create empty array to store users
+let users = [];
+
+//function to handle login submission and compare with the users array
+function login(username, password) { //input parameters are the username and password that the user enters in the form
+  const user = users.find( //find in the array of users, the user that matches the username and password entered in the form
+    (u) => u.username === username && u.password === password
+  );
+  if (user) {
+    alert('Successfully login!');
+    // Show dashboard and hide login section
+    document.getElementById('login-section').style.display = 'none';
+    document.getElementById('dashboard-section').style.display = 'block';
+  } else {
+    alert('User not found. Please sign up first.');
+  }
+}
+
+const usernameInput = document.getElementById('username');
+const passwordInput = document.getElementById('password');
+const confirmPasswordInput = document.getElementById('confirm-password');
+
+//signup function to add new user to the users array
+function signup(username, password, confirmPassword) { //3 parameters for signup function, username, password, and confirm password
+  if (password !== confirmPassword) {
+    alert("Passwords don't match");
+  } else {
+    users.push({
+      username: username,
+      password: password,
+    });
+    alert('Sign up successful! You can now log in.');
+    toggleAuth();
+  }
+}
+function handleSubmit() { //function to handle the submission of the form, triggered when the user presses the submit button
+  const isLoginForm = formTitle.textContent === 'Login';      //check if the form is a login form or a signup form
+  const username = usernameInput.value; //get the value of the username input field
+  const password = passwordInput.value;//get the value of the password input field
+  const confirmPassword = confirmPasswordInput.value;//get the value of the confirm password input field
+
+  if (isLoginForm) {
+    login(username, password);
+  } else {
+    signup(username, password, confirmPassword);
+  }
+}
+
+
+//function for getActivity to fetch activities from the API and display them in the dashboard
+async function getActivity() {
+    const response = await fetch(`https://random-activity-sigmo.vercel.app/api/random`);
+  if (response.ok) {
+    const data = await response.json();
+    document.getElementById('activity').textContent = data.activity;
+    return data;
+  } else {
+    throw new Error('Error fetching activity data.');
+  }
+}
+
+

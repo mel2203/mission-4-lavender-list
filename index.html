@@ -7,12 +7,12 @@
   </head>
     <body>
        <h1>The Lavender List</h1>
+       <div id="login-section">
          <h2 id="form-title">Login</h2>
            
         <!-- Login Form -->
     <label for="username">Username</label>
     <input id="username" type="text" required>
-  </div>
    <div>
     <label for="password">Password</label>
     <input id="password" type="password" required>
@@ -29,8 +29,15 @@
       Don't have an account?
       <span id="toggle-link" onclick="toggleAuth()">Sign up</span>
     </p>
+</div>
+<!--  Dashboard Container -->
+<div id="dashboard-section" style="display: none;">
 
 
+<h2>Dashboard</h2>
+<button onclick="getActivity()" id="get-activity">Get Activity</button>
+<p id="activity">Nothing so far</p>
+</div>
         <script src="script.js"></script>
         </body>
 </html>

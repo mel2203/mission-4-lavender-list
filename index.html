@@ -9,44 +9,78 @@
 
 </head>
     <body>
-       <h1 class="press-start-2p-regular">The Lavender List</h1>
-       <div id="login-section">
-         <h2 id="form-title" class="press-start-2p-regular">Login</h2>
-           
-        <!-- Login Form -->
-    <label for="username" >Username</label>
-    <input id="username" type="text" required>
-   <div>
-    <label for="password">Password</label>
-    <input id="password" type="password" required>
+        <div class="device-shell rounded-5 shadow-lg p-4 mx-auto mb-3" style="max-width: 480px;">
+  <div class="d-flex justify-content-between align-items-start mb-2">
+    <div>
+       <h1 class="press-start-2p-regular text-white fs-5 mb-1">The Lavender List</h1>
+      <p class="text-white-50 mb-0 small">a cozy little console for finding something to do</p>
+    </div>
+       <div class="device-dots">●●●●●●</div>
   </div>
 
-<div id="confirm-password-container" style="display: none;">
-    <label for="confirm-password" >Confirm Password</label>
-    <input id="confirm-password" type="password">
+       <div id="login-section" class="bg-white rounded-4 shadow-sm p-4">
+         <h2 id="form-title" class="visually-hidden">Login</h2>
+           
+        <!-- Login Form added the bootystrap-->
+        
+         <div class="mb-3">
+    <label for="username" class="form-label fw-bold">Farmer name</label>
+    <input id="username" type="text" class="form-control rounded-3 device-input" placeholder="e.g. farmer" required>
+         </div>
+   
+        <div class="mb-3">
+    <label for="password" class="form-label fw-bold">Password</label>
+    <input id="password" type="password" class="form-control rounded-3 device-input" placeholder="Please enter your password" required>
+  </div>
+
+<div id="confirm-password-container" class="mb-3" style="display: none;">
+    <label for="confirm-password" class="form-label">Confirm Password</label>
+    <input id="confirm-password" type="password" class="form-control" placeholder="Please confirm your password">
   </div>
 
 <!-- Submit Button -->
-   <button id="submit" onclick="handleSubmit()" >Login</button>
-   <p>
+   <button id="submit" onclick="handleSubmit()" class="btn btn-primary">Login</button>
+   <p class="mt-2"> 
 Don't have an account?
-      <span id="toggle-link" onclick="toggleAuth()" >Sign up</span>
+      <span id="toggle-link" onclick="toggleAuth()" style="cursor: pointer; text-decoration: underline;">Sign up</span>
+</p>
+    </div>
 </div>
-
-   </p>
+</div>
 <!--  Dashboard Container -->
 <div id="dashboard-section" style="display: none;">
 <h2>Dashboard</h2>
-<div class="card">
-<div class="card-body">
-<button onclick="getActivity()" id="get-activity" class="press-start-2p-regular">Get Activity</button>
+<div class="d-flex justify-content-between align-items-center mb-3 px-2">
+ <h1 class="press-start-2p-regular fs-6 mb-0">The Lavender List</h1>
+<p id="welcome-message" class="mb-0 small text-muted">Welcome back!</p>
+    <button onclick="logout()" class="btn btn-outline-secondary btn-sm rounded-pill">Log out</button>
+  </div>
+
+<div class="row g-3">
+    <div class="col-md-8">
+      <div class="device-shell rounded-5 shadow-lg p-4">
+        <div class="device-screen rounded-4 p-4 mb-3">
+          <p class="device-screen-label mb-2">PRESS START TO BEGIN</p>
+          <p id="activity" class="device-screen-text mb-0">Your next adventure is waiting in the tall grass.</p>
+        </div>
+
+
+
+ <div class="d-flex gap-2">
+<button onclick="getActivity()" id="get-activity" class="btn btn-lg rounded-pill device-btn-primary flex-grow-1">▶ Get Activity</button>
 <p id="activity" class="press-start-2p-regular"></p>
-<button onclick="saveActivity()" id="save-activity" class="press-start-2p-regular">Save Activity</button>
-<div id="saved-activities-container">
-  <h3>Saved Activities</h3>
-<ul id="saved-activities"></ul>
+<button onclick="saveActivity()" id="save-activity" class="btn btn-lg rounded-pill device-btn-secondary">♥ Save </button>
 </div>
 </div>
+</div>
+<div class="col-md-4">
+      <div class="bg-white rounded-4 shadow-sm p-4" id="saved-activities-container">
+        <h3 class="press-start-2p-regular fs-6">Quest Log</h3>
+        <p class="text-muted small">Activities you've kept for later</p>
+        <ul id="saved-activities" class="list-unstyled small"></ul>
+      </div>
+    </div>
+ <p class="text-center text-muted small mt-4">The Lavender List · activity data from random-activity-sigmo.vercel.app</p>
 </div>
         <script src="script.js"></script>
         </body>

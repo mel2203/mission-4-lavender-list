@@ -5,7 +5,28 @@
 --secondary-accent:#a8e0c9;
 --highlight:#ffe08a;
 --text:#4a3f5c;
+  --bg-sky-top: #E9DCF9;
+  --bg-sky-bottom: #F7E9F3;
+  --panel-light: #EDE1FA;
+  --panel-deep: #D8C6EF;
+  --purple-deep: #4B3B70;   /* text, borders, "ink" */
+  --purple-mid: #8367B8;    /* primary buttons */
+  --purple-mid-hover: #6E51A3;
+  --pink-accent: #FFB6D9;   /* highlights */
+  --mint-accent: #8FD9AE;   /* save / success / grass */
+  --mint-deep: #5FB983;
+  --screen-bg: #DCD3EF;     /* dot-matrix screen background */
+  --screen-ink: #4B3B70;
+  --cream: #FBF7FF;
+
+  --font-display: 'Press Start 2P', monospace;
+  --font-body: 'Quicksand', sans-serif;
+
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --shadow-soft: 0 8px 24px rgba(75, 59, 112, 0.18);
 }
+
 
 body {
     background-color: var(--bg);
@@ -16,16 +37,71 @@ body {
 
 #saved-activities-container {
 position: fixed;
-top: 20px;
+top: 100px;
 right: 20px;
+width: 250px;
 background-color: var(--panel);
 border: 1px solid var(--primary-accent);
 padding: 10px;
 border-radius: 5px;
+text-align: left;
+}
+
+#saved-activities-container ul {
+  padding-left: 20px;
+  margin: 0;
 }
 
 .press-start-2p-regular {
   font-family: "Press Start 2P", system-ui;
   font-weight: 400;
   font-style: normal;
+}
+
+.card {
+    background-color: var(--panel);
+    border: 1px solid var(--primary-accent);
+    border-radius: 5px;
+    padding: 10px;
+    margin: 10px;
+    text-align: left;
+    width: 250px;
+}
+
+#form-title {
+    margin-top: 100px;
+    color: var(--primary-accent);
+}
+
+.btn-primary { 
+  background-color: var(--primary-accent);
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.btn-primary:hover {
+  background-color: var(--secondary-accent);
+  border-color: var(--text);
+}
+
+#login-section {
+    max-width: 300px;
+    margin: 0 auto; 
+}
+
+.pixel-box {
+    background-color: var(--panel);
+    border: 1px solid var(--primary-accent);
+    border-radius: 5px;
+    padding: 20px;
+}
+
+.device-shell {
+    margin-top: 100px;
+      background: linear-gradient(180deg, #9b7fc7, #6f5499)
+}
+
+.rounded-pill {
+    background-color: var(--primary-accent);
+    border: 1px solid var(--text);
 }

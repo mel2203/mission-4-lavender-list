@@ -1,4 +1,4 @@
-:root {
+:root { 
 --bg: #f4e9ff;
 --panel: #fdf0f9;
 --primary-accent:#c9a8e0;
@@ -9,13 +9,13 @@
   --bg-sky-bottom: #F7E9F3;
   --panel-light: #EDE1FA;
   --panel-deep: #D8C6EF;
-  --purple-deep: #4B3B70;   /* text, borders, "ink" */
-  --purple-mid: #8367B8;    /* primary buttons */
+  --purple-deep: #4B3B70;   
+  --purple-mid: #8367B8;  
   --purple-mid-hover: #6E51A3;
-  --pink-accent: #FFB6D9;   /* highlights */
-  --mint-accent: #8FD9AE;   /* save / success / grass */
+  --pink-accent: #FFB6D9;   
+  --mint-accent: #8FD9AE;   
   --mint-deep: #5FB983;
-  --screen-bg: #DCD3EF;     /* dot-matrix screen background */
+  --screen-bg: #DCD3EF;   
   --screen-ink: #4B3B70;
   --cream: #FBF7FF;
 
@@ -33,19 +33,9 @@ body {
     text-align: center;
     font-family: system-ui;
     color: var(--text);
+    padding-top: 50px;
 }
 
-#saved-activities-container {
-position: fixed;
-top: 100px;
-right: 20px;
-width: 250px;
-background-color: var(--panel);
-border: 1px solid var(--primary-accent);
-padding: 10px;
-border-radius: 5px;
-text-align: left;
-}
 
 #saved-activities-container ul {
   padding-left: 20px;
@@ -97,11 +87,81 @@ text-align: left;
 }
 
 .device-shell {
-    margin-top: 100px;
+
       background: linear-gradient(180deg, #9b7fc7, #6f5499)
 }
 
-.rounded-pill {
+.pill-accent {
     background-color: var(--primary-accent);
     border: 1px solid var(--text);
 }
+
+
+.device-screen {
+  background-color: #DCD3EF;
+  border: 3px solid var(--text);
+}
+
+.device-screen-label {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.7rem;
+  color: var(--text);
+  opacity: 0.6;
+}
+
+.device-screen-text {
+  font-family: "VT323", monospace;
+  font-size: 1.4rem;
+  color: var(--text);
+}
+
+.device-btn-primary {
+  background-color: #ffb6d9;
+  border: none;
+  color: var(--text);
+}
+.device-btn-primary:hover { background-color: #ff9fcf; }
+
+.device-btn-secondary {
+  background-color: #b7c9d9;
+  border: none;
+  color: var(--text);
+}
+
+.device-btn-secondary:hover { background-color: #a3b8ca; }
+
+.quest-item {
+        background-color: var(--bg);
+        border-left: 4px solid var(--primary-accent);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.quest-item:hover {
+  background-color: var(--panel-light);
+  transform: translateY(-2px);
+}
+
+.quest-title {
+font-family: "VT323", monospace;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--text);
+
+}
+.quest-meta {
+  font-family: "VT323", monospace;
+  font-size: 0.95rem;
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.dashboard-heading {
+    margin-top: 40px;
+  font-family: "Press Start 2P", monospace;
+  font-size: 1.2rem;
+  color: var(--text);
+}
+

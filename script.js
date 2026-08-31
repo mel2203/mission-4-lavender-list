@@ -97,13 +97,19 @@ function updateSavedActivities() {
   savedActivitiesList.innerHTML = '';
   savedActivities.forEach((activity) => {
     const li = document.createElement('li');
+    li.className = 'quest-item';
     li.innerHTML = `
-  ${activity.activity}<br>
-  Type: ${activity.type}<br>
-  Participants: ${activity.participants}<br>
-  Price: ${activity.price}<br>
-  Accessibility: ${activity.accessibility}
+<p class="quest-title mb-1">${activity.activity}</p>
+    <p class="quest-meta mb-0">${activity.type} · ${activity.participants} ppl · price ${activity.price}</p>
 `;
     savedActivitiesList.appendChild(li);
   });
+}
+
+function logout() { //function to handle logout, triggered when the user presses the logout button
+  document.getElementById('login-section').style.display = 'block'; //show the login section
+  document.getElementById('dashboard-section').style.display = 'none'; //hide the dashboard section
+  usernameInput.value = ''; //clear the username input field
+  passwordInput.value = ''; //clear the password input field
+  confirmPasswordInput.value = ''; //clear the confirm password input field
 }

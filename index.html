@@ -12,10 +12,9 @@
         <div class="device-shell rounded-5 shadow-lg p-4 mx-auto mb-3" style="max-width: 480px;">
   <div class="d-flex justify-content-between align-items-start mb-2">
     <div>
-       <h1 class="press-start-2p-regular text-white fs-5 mb-1">The Lavender List</h1>
+       <h1 class="press-start-2p-regular text-white fs-5 mb-1">The Lavender List₊˚🪻</h1>
       <p class="text-white-50 mb-0 small">a cozy little console for finding something to do</p>
     </div>
-       <div class="device-dots">●●●●●●</div>
   </div>
 
        <div id="login-section" class="bg-white rounded-4 shadow-sm p-4">
@@ -46,33 +45,31 @@ Don't have an account?
 </p>
     </div>
 </div>
-</div>
+
 <!--  Dashboard Container -->
 <div id="dashboard-section" style="display: none;">
-<h2>Dashboard</h2>
+<h1 class="dashboard-heading mb-2">Dashboard</h1>
 <div class="d-flex justify-content-between align-items-center mb-3 px-2">
- <h1 class="press-start-2p-regular fs-6 mb-0">The Lavender List</h1>
-<p id="welcome-message" class="mb-0 small text-muted">Welcome back!</p>
-    <button onclick="logout()" class="btn btn-outline-secondary btn-sm rounded-pill">Log out</button>
+<p id="welcome-message" class="mb-0 small text-muted device-screen-label mb-2">Welcome back!</p>
+    <button onclick="logout()" class="btn btn-outline-secondary btn-sm rounded-pill device-screen-label mb-2">Log out</button>
   </div>
 
 <div class="row g-3">
     <div class="col-md-8">
       <div class="device-shell rounded-5 shadow-lg p-4">
         <div class="device-screen rounded-4 p-4 mb-3">
-          <p class="device-screen-label mb-2">PRESS START TO BEGIN</p>
-          <p id="activity" class="device-screen-text mb-0">Your next adventure is waiting in the tall grass.</p>
+<p class="device-screen-label mb-2">PRESS START TO BEGIN</p>
+<p id="activity" class="device-screen-text mb-0">Your next adventure is waiting in the tall grass.</p>
         </div>
 
 
 
  <div class="d-flex gap-2">
 <button onclick="getActivity()" id="get-activity" class="btn btn-lg rounded-pill device-btn-primary flex-grow-1">▶ Get Activity</button>
-<p id="activity" class="press-start-2p-regular"></p>
 <button onclick="saveActivity()" id="save-activity" class="btn btn-lg rounded-pill device-btn-secondary">♥ Save </button>
 </div>
 </div>
-</div>
+    </div>
 <div class="col-md-4">
       <div class="bg-white rounded-4 shadow-sm p-4" id="saved-activities-container">
         <h3 class="press-start-2p-regular fs-6">Quest Log</h3>
@@ -81,6 +78,7 @@ Don't have an account?
       </div>
     </div>
  <p class="text-center text-muted small mt-4">The Lavender List · activity data from random-activity-sigmo.vercel.app</p>
+</div>
 </div>
         <script src="script.js"></script>
         </body>

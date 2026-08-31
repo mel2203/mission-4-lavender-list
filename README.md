@@ -19,3 +19,5 @@ The Lavender List is an activity discovery dashboard. Simply log in, get a rando
 - [random-activity-sigmo API](https://random-activity-sigmo.vercel.app/)
 
 ## Live demo
+[View live demo]
+https://mel2203.github.io/mission-4-lavender-list/

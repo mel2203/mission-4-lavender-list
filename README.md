@@ -1,7 +1,7 @@
 # The Lavender List 🌿
 Welcome Back, explorer! 
 
-The Lavender List activity discovery dashboard. Simply log in, get a random activity suggestion, and save your favorites to a personal Quest Log.
+The Lavender List is an activity discovery dashboard. Simply log in, get a random activity suggestion, and save your favorites to a personal Quest Log!
 
 ![Screenshot](lavender-list-preview.png)
 

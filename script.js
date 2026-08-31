@@ -1,3 +1,8 @@
+//firstly, create variables to store the DOM elements that we will be interacting 
+// we need : login form, signup form, confirm password field, submit button, and toggle link (to switch between login and signup)
+//get the DOM elements by their IDs
+
+
 //form title
 const formTitle = document.getElementById('form-title'); //dom for form title
 const confirmPasswordContainer = document.getElementById('confirm-password-container'); //dom for confirm password container
@@ -5,8 +10,8 @@ const submitButton = document.getElementById('submit'); //dom for submit button 
 const toggleLink = document.getElementById('toggle-link'); //dom for toggle link (triggered when they press sign up)
 
 //toggle between login and signup
-function toggleAuth() {
-  const isLoginForm = formTitle.textContent === 'Login';  
+function toggleAuth() { //function to toggle between login and signup forms
+  const isLoginForm = formTitle.textContent === 'Login';  //check if the form title is 'Login', if it is, then this is a login form, else it is a signup form
   formTitle.textContent = isLoginForm ? 'Sign Up' : 'Login';//reads the current text in <h2> which is our form title, if it says login, then this is true. else it is false (meaning it is a signup form)
   submitButton.textContent = isLoginForm ? 'Sign Up' : 'Login';//if it is a login form, then the button should say sign up, else it should say login
   toggleLink.textContent = isLoginForm ? 'Login' : 'Sign Up';//same but flipped (reversed) for the toggle link
@@ -32,6 +37,7 @@ function login(username, password) { //input parameters are the username and pas
   }
 }
 
+//get the input fields for username, password, and confirm password
 const usernameInput = document.getElementById('username');
 const passwordInput = document.getElementById('password');
 const confirmPasswordInput = document.getElementById('confirm-password');
@@ -49,6 +55,7 @@ function signup(username, password, confirmPassword) { //3 parameters for signup
     toggleAuth();
   }
 }
+
 function handleSubmit() { //function to handle the submission of the form, triggered when the user presses the submit button
   const isLoginForm = formTitle.textContent === 'Login';      //check if the form is a login form or a signup form
   const username = usernameInput.value; //get the value of the username input field
@@ -63,16 +70,19 @@ function handleSubmit() { //function to handle the submission of the form, trigg
 }
 
 
+
+//INSIDE OF THE DASHBOARD SECTION
+
 //function for getActivity to fetch activities from the API and display them in the dashboard
 async function getActivity() {
-    const response = await fetch(`https://random-activity-sigmo.vercel.app/api/random`);
-  if (response.ok) {
+    const response = await fetch(`https://random-activity-sigmo.vercel.app/api/random`); //fetch the data from the API endpoint
+  if (response.ok) {//like if get 200-299 response, then it is ok, else it is not ok and we throw an error
     const data = await response.json();
     currentActivity = data;
     document.getElementById('activity').textContent = data.activity;
     return data;
   } else {
-    throw new Error('Error fetching activity data.');
+    throw new Error('Error fetching activity data.'); //if the response is not ok, then we throw an error and display it in the console
   }
 }
 
@@ -92,7 +102,7 @@ function saveActivity() {
 }
 
 //update the saved activities list in the dashboard
-function updateSavedActivities() {
+function updateSavedActivities() { //function to update saved activities list in the dashboard, triggered when the user saves an activity
   const savedActivitiesList = document.getElementById('saved-activities');
   savedActivitiesList.innerHTML = '';
   savedActivities.forEach((activity) => {
@@ -100,7 +110,7 @@ function updateSavedActivities() {
     li.className = 'quest-item';
     li.innerHTML = `
 <p class="quest-title mb-1">${activity.activity}</p>
-    <p class="quest-meta mb-0">${activity.type} · ${activity.participants} ppl · price ${activity.price}</p>
+    <p class="quest-meta mb-0">${activity.type} · ${activity.participants} people · ${activity.price} lyana coins</p>
 `;
     savedActivitiesList.appendChild(li);
   });

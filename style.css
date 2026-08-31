@@ -2,28 +2,10 @@
 --bg: #f4e9ff;
 --panel: #fdf0f9;
 --primary-accent:#c9a8e0;
---secondary-accent:#a8e0c9;
---highlight:#ffe08a;
 --text:#4a3f5c;
-  --bg-sky-top: #E9DCF9;
-  --bg-sky-bottom: #F7E9F3;
-  --panel-light: #EDE1FA;
-  --panel-deep: #D8C6EF;
-  --purple-deep: #4B3B70;   
-  --purple-mid: #8367B8;  
   --purple-mid-hover: #6E51A3;
-  --pink-accent: #FFB6D9;   
-  --mint-accent: #8FD9AE;   
-  --mint-deep: #5FB983;
-  --screen-bg: #DCD3EF;   
-  --screen-ink: #4B3B70;
-  --cream: #FBF7FF;
-
   --font-display: 'Press Start 2P', monospace;
   --font-body: 'Quicksand', sans-serif;
-
-  --radius-lg: 20px;
-  --radius-md: 12px;
   --shadow-soft: 0 8px 24px rgba(75, 59, 112, 0.18);
 }
 
@@ -34,6 +16,8 @@ body {
     font-family: system-ui;
     color: var(--text);
     padding-top: 50px;
+    margin-left: 20px;
+    margin-right: 20px;
 }
 
 
@@ -87,7 +71,7 @@ body {
 }
 
 .device-shell {
-
+position: relative;
       background: linear-gradient(180deg, #9b7fc7, #6f5499)
 }
 
